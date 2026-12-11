@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Life Cycle of a T-Shirt</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --accent:#e8c97a;
+    --dark:#0d0d0d;
+    --glass-border:rgba(255,255,255,0.12);
+  }
+  body{
+    font-family:'DM Sans',sans-serif;
+    background:#0d0d0d;
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  #bg{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    background-size:cover;background-position:center;
+    transition:all 0.8s cubic-bezier(.4,0,.2,1);
+    z-index:0;
+  }
+  #bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(0,0,0,0.72) 0%,rgba(0,0,0,0.45) 100%);
+    transition:all 0.8s;
+  }
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 32px;height:64px;
+    background:rgba(8,8,8,0.8);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .nav-logo{
+    font-family:'Playfair Display',serif;
+    font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);opacity:0.9;
+  }
+  .nav-links{display:flex;gap:6px;align-items:center;}
+  .nav-btn{
+    background:none;border:none;cursor:pointer;
+    padding:6px 14px;border-radius:20px;
+    font-family:'DM Sans',sans-serif;font-size:11.5px;
+    letter-spacing:1.5px;text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+    transition:all 0.25s;
+  }
+  .nav-btn:hover{color:#fff;background:rgba(255,255,255,0.07);}
+  .nav-btn.active{color:var(--accent);background:rgba(232,201,122,0.1);}
+  .nav-btn .dot{
+    display:inline-block;width:5px;height:5px;border-radius:50%;
+    background:var(--accent);margin-right:6px;opacity:0;
+    transition:opacity 0.25s;
+  }
+  .nav-btn.active .dot{opacity:1;}
+  #main{
+    position:relative;z-index:10;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    justify-content:flex-start;
+    padding:100px 48px 80px;
+    max-width:900px;
+  }
+  .tag{
+    font-size:11px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:28px;
+    margin-top:24px;
+    display:flex;align-items:center;gap:10px;
+    opacity:0;transform:translateY(16px);
+    animation:fadeUp 0.5s ease forwards;
+  }
+  .tag::before{content:'';display:inline-block;width:28px;height:1px;background:var(--accent);}
+  .desc{
+    font-size:16px;line-height:1.75;
+    color:rgba(255,255,255,0.78);
+    max-width:560px;
+    opacity:0;transform:translateY(20px);
+    animation:fadeUp 0.5s 0.15s ease forwards;
+    margin-bottom:10px;
+  }
+  .bullets{
+    margin-top:36px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .bullet{
+    display:flex;align-items:flex-start;gap:12px;
+    font-size:14.5px;line-height:1.6;
+    color:rgba(255,255,255,0.72);
+    opacity:0;transform:translateY(14px);
+  }
+  .bullet:nth-child(1){animation:fadeUp 0.5s 0.22s ease forwards;}
+  .bullet:nth-child(2){animation:fadeUp 0.5s 0.30s ease forwards;}
+  .bullet:nth-child(3){animation:fadeUp 0.5s 0.38s ease forwards;}
+  .bullet:nth-child(4){animation:fadeUp 0.5s 0.46s ease forwards;}
+  .bullet-icon{
+    width:22px;height:22px;min-width:22px;
+    border-radius:50%;border:1.5px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+    font-size:10px;color:var(--accent);font-weight:500;
+  }
+  .progress-bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:100;
+    height:3px;background:rgba(255,255,255,0.08);
+  }
+  .progress-fill{
+    height:100%;background:var(--accent);
+    transition:width 0.6s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-arrows{
+    position:fixed;bottom:30px;right:48px;z-index:100;
+    display:flex;gap:10px;
+  }
+  .arrow-btn{
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    color:#fff;font-size:16px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all 0.25s;
+  }
+  .arrow-btn:hover{background:rgba(232,201,122,0.15);border-color:var(--accent);}
+  .arrow-btn:disabled{opacity:0.2;cursor:not-allowed;}
+  .intro-title{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(24px,3.5vw,44px);
+    font-weight:700;margin-bottom:16px;
+    margin-top:24px;
+    opacity:0;animation:fadeUp 0.6s 0.1s ease forwards;
+  }
+  .intro-sub{
+    font-size:18px;color:rgba(255,255,255,0.7);
+    max-width:500px;line-height:1.65;
+    opacity:0;animation:fadeUp 0.6s 0.2s ease forwards;
+  }
+  .start-btn{
+    margin-top:40px;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 28px;border-radius:30px;
+    background:var(--accent);color:#0d0d0d;
+    font-family:'DM Sans',sans-serif;
+    font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+    border:none;cursor:pointer;
+    transition:all 0.25s;
+    opacity:0;animation:fadeUp 0.6s 0.35s ease forwards;
+  }
+  .start-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,201,122,0.25);}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<nav>
+  <div class="nav-logo">T-Shirt Life Cycle</div>
+  <div class="nav-links" id="navLinks"></div>
+</nav>
+
+<div id="main"></div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="nav-arrows">
+  <button class="arrow-btn" id="btnPrev" onclick="navigate(-1)">&#8592;</button>
+  <button class="arrow-btn" id="btnNext" onclick="navigate(1)">&#8594;</button>
+</div>
+
+<script>
+const sections = [
+  {
+    tag: "Introduction",
+    desc: "Every t-shirt travels a remarkable journey — from a cotton seed in a sunlit field to a landfill or donation bin. Along the way it consumes water, energy, and human labour, leaving a significant environmental footprint.",
+    bullets: [],
+    bg: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1950&q=80",
+    accent: "#e8c97a",
+    isIntro: true,
+    introTitle: "The Life Cycle of a T-Shirt"
+  },
+  {
+    tag: "Stage 01 — Raw Material",
+    desc: "Cotton is grown from seeds in warm, humid climates across the globe — from India to the United States.",
+    bullets: [
+      "Farmers harvest mature cotton bolls; fibre length determines yarn strength",
+      "Up to 10,000 litres of water needed to produce a single kilogram of cotton",
+      "Heavy use of pesticides — cotton occupies 2.5% of farmland but uses 25% of global pesticides",
+      "Harvested fibres are compressed into large bales for transport to mills"
+    ],
+    bg: "https://images.unsplash.com/photo-1561518776-e76a5e48f731?auto=format&fit=crop&w=1950&q=80",
+    accent: "#b5d99c"
+  },
+  {
+    tag: "Stage 02 — Fibre Processing",
+    desc: "Raw bales are opened and transformed into fine yarn through a series of mechanical processes.",
+    bullets: [
+      "Cleaning machines remove seeds, leaves, and dirt from raw fibres",
+      "Carding aligns fibres into a continuous rope called a sliver",
+      "Combing removes short fibres for a higher-quality, smoother yarn",
+      "Spinning machines twist and draw out the slivers into final yarn"
+    ],
+    bg: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1950&q=80",
+    accent: "#f0c98a"
+  },
+  {
+    tag: "Stage 03 — Manufacturing",
+    desc: "Yarn becomes fabric, and fabric becomes a garment through industrial-scale operations.",
+    bullets: [
+      "Industrial knitting machines create large rolls of jersey fabric",
+      "Dyeing uses synthetic chemicals, water, and heat — a major pollution source",
+      "Automated cutters precisely slice fabric pieces from digital patterns",
+      "Skilled workers or robotic arms sew the pieces into finished t-shirts"
+    ],
+    bg: "https://images.unsplash.com/photo-1517677129300-07b130802f46?auto=format&fit=crop&w=1950&q=80",
+    accent: "#c9a8e8"
+  },
+  {
+    tag: "Stage 04 — Transportation",
+    desc: "A typical t-shirt crosses multiple continents before reaching a store shelf.",
+    bullets: [
+      "Cotton may be grown in one country, spun in a second, and sewn in a third",
+      "Cargo ships are the primary long-haul transport — efficient but carbon-intensive at scale",
+      "Air freight is used for fast-fashion cycles, generating up to 50x more CO2 than sea",
+      "Last-mile delivery by truck accounts for a growing share of retail emissions"
+    ],
+    bg: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1950&q=80",
+    accent: "#8acce8"
+  },
+  {
+    tag: "Stage 05 — Use Phase",
+    desc: "The use phase is surprisingly significant — accounting for up to 40% of a garment's total energy impact.",
+    bullets: [
+      "Each wash cycle uses ~50 litres of water and releases microplastics into waterways",
+      "Hot water washing dramatically increases energy consumption",
+      "Tumble dryers are among the most energy-hungry home appliances",
+      "Air-drying and cold washing are the simplest ways to reduce impact"
+    ],
+    bg: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1950&q=80",
+    accent: "#e8a87a"
+  },
+  {
+    tag: "Stage 06 — Disposal",
+    desc: "Over 85% of textiles end up in landfill or incinerators each year — but alternatives exist.",
+    bullets: [
+      "Landfill: cotton decomposes over years, releasing methane — a potent greenhouse gas",
+      "Incineration: reduces volume but emits CO2 and toxic pollutants",
+      "Donation & resale: the simplest form of circular economy, extending garment life",
+      "Fibre recycling: still limited but growing — old t-shirts become insulation or new textiles"
+    ],
+    bg: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1950&q=80",
+    accent: "#e87a8a"
+  }
+];
+
+let current = 0;
+
+function buildNav(){
+  const nl = document.getElementById('navLinks');
+  sections.forEach((s,i)=>{
+    const b = document.createElement('button');
+    b.className='nav-btn'+(i===0?' active':'');
+    b.innerHTML='<span class="dot"></span>'+(i===0?'Intro':'0'+i);
+    b.onclick=()=>goTo(i);
+    nl.appendChild(b);
+  });
+}
+
+function goTo(idx){
+  current=idx;
+  render();
+}
+
+function navigate(dir){
+  const next=current+dir;
+  if(next>=0&&next<sections.length) goTo(next);
+}
+
+function render(){
+  const s=sections[current];
+  document.documentElement.style.setProperty('--accent',s.accent||'#e8c97a');
+  document.getElementById('bg').style.backgroundImage="url('"+s.bg+"')";
+  document.getElementById('progressFill').style.width=((current)/(sections.length-1)*100)+'%';
+
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===current);
+  });
+  document.getElementById('btnPrev').disabled=current===0;
+  document.getElementById('btnNext').disabled=current===sections.length-1;
+
+  const main=document.getElementById('main');
+
+  if(s.isIntro){
+    main.innerHTML=
+      '<div class="intro-title">'+s.introTitle+'</div>'+
+      '<p class="intro-sub">'+s.desc+'</p>'+
+      '<button class="start-btn" onclick="goTo(1)">Begin the Journey &#8594;</button>';
+  } else {
+    const bulletsHTML = s.bullets.map((b,i)=>
+      '<div class="bullet">'+
+        '<div class="bullet-icon">'+(i+1)+'</div>'+
+        '<span>'+b+'</span>'+
+      '</div>'
+    ).join('');
+    main.innerHTML=
+      '<div class="tag">'+s.tag+'</div>'+
+      '<p class="desc">'+s.desc+'</p>'+
+      '<div class="bullets">'+bulletsHTML+'</div>';
+  }
+}
+
+buildNav();
+render();
+</script>
+</body>
+</html>
