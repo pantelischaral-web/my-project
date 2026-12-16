@@ -1,0 +1,1108 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αποικιοκρατία — Σχολική εργασία</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --gold:#e9b872;
+  --gold2:#ffd9a0;
+  --ink:#f6efe6;
+  --muted:#cfc4b4;
+  --title:'GFS Didot','Didot','Georgia','Times New Roman',serif;
+  --body:'Manrope','Segoe UI','Helvetica Neue',Arial,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+  height:100%;
+  overflow:hidden;
+  background:#07050a;
+  color:var(--ink);
+  font-family:var(--body)
+}
+
+button{
+  font:inherit;
+  color:inherit;
+  background:none;
+  border:0;
+  cursor:pointer
+}
+
+/* ---------- Slides ---------- */
+
+#deck{
+  position:fixed;
+  inset:0
+}
+
+.slide{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .9s ease,visibility .9s;
+  padding:90px 28px 100px
+}
+
+.slide.active{
+  opacity:1;
+  visibility:visible;
+  z-index:2
+}
+
+@keyframes ken{
+  from{transform:scale(1.02) translate(0,0)}
+  to{transform:scale(1.12) translate(-1.5%,-1%)}
+}
+
+.photo{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  z-index:-2;
+  transform:scale(1.02)
+}
+
+.slide.active .photo{
+  animation:ken 26s ease-in-out infinite alternate
+}
+
+.shade{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%),
+    linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.5))
+}
+
+.grain{
+  position:fixed;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+  opacity:.07;
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")
+}
+
+/* ---------- Content ---------- */
+
+.panel{
+  width:min(1100px,100%);
+  max-height:calc(100vh - 190px);
+  overflow:auto;
+  background:rgba(12,9,18,.52);
+  backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:28px;
+  padding:44px 52px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(233,184,114,.5) transparent
+}
+
+.kicker{
+  font-size:.78rem;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+  margin-bottom:14px
+}
+
+h2{
+  font-family:var(--title);
+  font-weight:400;
+  font-size:clamp(2rem,4.2vw,3.4rem);
+  line-height:1.1;
+  margin-bottom:22px;
+  background:linear-gradient(180deg,#fff,var(--gold2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent
+}
+
+.panel p{
+  font-size:clamp(1rem,1.35vw,1.2rem);
+  line-height:1.75;
+  color:#efe7da;
+  margin-bottom:14px;
+  font-weight:300;
+  max-width:62ch
+}
+
+.panel p b{
+  font-weight:800;
+  color:var(--gold2)
+}
+
+.note{
+  margin-top:18px;
+  padding:16px 20px;
+  border-left:3px solid var(--gold);
+  background:rgba(233,184,114,.1);
+  border-radius:0 14px 14px 0;
+  font-size:1rem;
+  line-height:1.65;
+  color:#f3e6d0;
+  max-width:66ch
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+  margin-top:10px
+}
+
+.card{
+  padding:22px 22px 20px;
+  border-radius:20px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  transition:transform .35s,background .35s,border-color .35s
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  background:rgba(255,255,255,.12);
+  border-color:rgba(233,184,114,.55)
+}
+
+.card .ico{
+  font-size:1.9rem;
+  margin-bottom:8px
+}
+
+.card h3{
+  font-family:var(--title);
+  font-weight:400;
+  font-size:1.35rem;
+  color:var(--gold2);
+  margin-bottom:8px
+}
+
+.card p{
+  font-size:.95rem;
+  line-height:1.6;
+  margin:0;
+  color:#e6dccd
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:18px;
+  margin:6px 0 18px
+}
+
+.stat{
+  padding:20px 22px;
+  border-radius:20px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12)
+}
+
+.stat b{
+  display:block;
+  font-family:var(--title);
+  font-weight:400;
+  font-size:clamp(2.2rem,4.5vw,3.6rem);
+  line-height:1;
+  color:var(--gold)
+}
+
+.stat span{
+  display:block;
+  margin-top:8px;
+  font-size:.92rem;
+  line-height:1.5;
+  color:#e6dccd
+}
+
+.tls{
+  position:relative;
+  display:grid;
+  gap:6px 36px;
+  grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+  margin-top:6px
+}
+
+.tl{
+  display:flex;
+  gap:18px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.1)
+}
+
+.tl time{
+  flex:0 0 96px;
+  font-family:var(--title);
+  font-size:1.6rem;
+  color:var(--gold)
+}
+
+.tl h4{
+  font-size:1.02rem;
+  font-weight:800;
+  margin-bottom:3px;
+  color:#fff
+}
+
+.tl p{
+  font-size:.92rem!important;
+  line-height:1.55!important;
+  margin:0!important;
+  color:#dcd2c2!important
+}
+
+.src{
+  margin-top:20px;
+  font-size:.82rem!important;
+  color:var(--muted)!important;
+  line-height:1.6!important
+}
+
+/* ---------- Hero ---------- */
+
+.hero{
+  text-align:center;
+  max-width:980px
+}
+
+.hero h1{
+  font-family:var(--title);
+  font-weight:400;
+  font-size:clamp(3rem,10vw,8rem);
+  line-height:1;
+  letter-spacing:.02em;
+  margin:10px 0 22px;
+  background:linear-gradient(180deg,#fff 20%,var(--gold) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))
+}
+
+.hero .sub{
+  font-size:clamp(1.05rem,1.8vw,1.5rem);
+  font-weight:300;
+  line-height:1.6;
+  color:#f2e8d8;
+  max-width:46ch;
+  margin:0 auto 34px;
+  text-shadow:0 2px 14px rgba(0,0,0,.6)
+}
+
+.hero .go{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 30px;
+  border-radius:999px;
+  border:1px solid var(--gold);
+  color:var(--gold2);
+  letter-spacing:.14em;
+  font-size:.82rem;
+  text-transform:uppercase;
+  font-weight:600;
+  background:rgba(0,0,0,.25);
+  backdrop-filter:blur(8px);
+  transition:.3s
+}
+
+.hero .go:hover{
+  background:var(--gold);
+  color:#1a1020;
+  transform:translateY(-3px)
+}
+
+.line{
+  width:90px;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 24px
+}
+
+.rise{
+  opacity:0;
+  transform:translateY(26px)
+}
+
+.slide.active .rise{
+  animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay:var(--d,.2s)
+}
+
+@keyframes rise{
+  to{opacity:1;transform:none}
+}
+
+/* ---------- Menu ---------- */
+
+#burger{
+  position:fixed;
+  top:22px;
+  left:22px;
+  z-index:30;
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:rgba(14,10,20,.55);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(233,184,114,.5);
+  display:grid;
+  place-content:center;
+  gap:6px;
+  transition:.3s;
+  box-shadow:0 8px 30px rgba(0,0,0,.4)
+}
+
+#burger:hover{
+  background:rgba(233,184,114,.25);
+  transform:scale(1.07)
+}
+
+#burger i{
+  display:block;
+  width:22px;
+  height:2px;
+  background:var(--gold2);
+  border-radius:2px;
+  transition:.35s
+}
+
+#burger.open i:nth-child(1){
+  transform:translateY(8px) rotate(45deg)
+}
+
+#burger.open i:nth-child(2){opacity:0}
+
+#burger.open i:nth-child(3){
+  transform:translateY(-8px) rotate(-45deg)
+}
+
+#overlay{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:rgba(0,0,0,.55);
+  opacity:0;
+  pointer-events:none;
+  transition:.4s
+}
+
+#overlay.show{
+  opacity:1;
+  pointer-events:auto
+}
+
+#drawer{
+  position:fixed;
+  top:0;
+  left:0;
+  bottom:0;
+  width:min(370px,88vw);
+  z-index:25;
+  padding:96px 18px 24px;
+  background:linear-gradient(180deg,rgba(22,15,30,.94),rgba(10,7,16,.96));
+  backdrop-filter:blur(18px);
+  border-right:1px solid rgba(233,184,114,.3);
+  transform:translateX(-102%);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(233,184,114,.4) transparent
+}
+
+#drawer.open{
+  transform:none;
+  box-shadow:20px 0 80px rgba(0,0,0,.6)
+}
+
+#drawer h4{
+  font-family:var(--title);
+  font-weight:400;
+  font-size:1.5rem;
+  color:var(--gold2);
+  padding:0 12px 4px
+}
+
+#drawer small{
+  display:block;
+  padding:0 12px 18px;
+  color:var(--muted);
+  font-size:.78rem;
+  letter-spacing:.2em;
+  text-transform:uppercase
+}
+
+.mi{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  text-align:left;
+  padding:11px 12px;
+  border-radius:14px;
+  color:#e8dfd0;
+  font-size:.98rem;
+  transition:.25s;
+  border:1px solid transparent
+}
+
+.mi .n{
+  font-family:var(--title);
+  color:var(--gold);
+  font-size:1.05rem;
+  width:28px;
+  opacity:.8
+}
+
+.mi:hover{
+  background:rgba(255,255,255,.07);
+  transform:translateX(5px)
+}
+
+.mi.on{
+  background:rgba(233,184,114,.16);
+  border-color:rgba(233,184,114,.45);
+  color:#fff;
+  font-weight:600
+}
+
+/* ---------- Controls ---------- */
+
+#bar{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  z-index:40;
+  background:linear-gradient(90deg,var(--gold),#fff);
+  transition:width .6s ease
+}
+
+#nav{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:15;
+  display:flex;
+  align-items:center;
+  gap:12px
+}
+
+#count{
+  font-family:var(--title);
+  font-size:1.2rem;
+  color:var(--gold2);
+  margin-right:6px;
+  letter-spacing:.08em
+}
+
+.nb{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:1px solid rgba(233,184,114,.5);
+  background:rgba(14,10,20,.55);
+  backdrop-filter:blur(10px);
+  display:grid;
+  place-content:center;
+  font-size:1.3rem;
+  color:var(--gold2);
+  transition:.3s
+}
+
+.nb:hover{
+  background:var(--gold);
+  color:#1a1020;
+  transform:scale(1.08)
+}
+
+.nb:disabled{
+  opacity:.3;
+  pointer-events:none
+}
+
+#fs{
+  position:fixed;
+  top:22px;
+  right:22px;
+  z-index:15;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid rgba(233,184,114,.4);
+  background:rgba(14,10,20,.5);
+  backdrop-filter:blur(10px);
+  color:var(--gold2);
+  font-size:1.1rem;
+  transition:.3s
+}
+
+#fs:hover{background:rgba(233,184,114,.25)}
+
+#hint{
+  position:fixed;
+  left:50%;
+  bottom:30px;
+  transform:translateX(-50%);
+  z-index:12;
+  font-size:.74rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  opacity:.7;
+  white-space:nowrap
+}
+
+@media (max-width:760px){
+  .panel{
+    padding:28px 22px;
+    border-radius:22px;
+    max-height:calc(100vh - 170px)
+  }
+  .tls{grid-template-columns:1fr}
+  .tl time{flex-basis:76px;font-size:1.3rem}
+  #hint{display:none}
+  .slide{padding:90px 16px 90px}
+  #fs{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div id="bar"></div>
+
+<button id="burger" aria-label="Μενού" aria-expanded="false">
+  <i></i><i></i><i></i>
+</button>
+
+<button id="fs" aria-label="Πλήρης οθόνη" title="Πλήρης οθόνη">⛶</button>
+
+<div id="overlay"></div>
+
+<nav id="drawer" aria-label="Περιεχόμενα">
+  <h4>Αποικιοκρατία</h4>
+  <small>Περιεχόμενα</small>
+  <div id="menuList"></div>
+</nav>
+
+<main id="deck"></main>
+<div class="grain"></div>
+
+<div id="hint">← → βέλη ή σύρε για πλοήγηση</div>
+
+<div id="nav">
+  <span id="count"></span>
+  <button class="nb" id="prev" aria-label="Προηγούμενη">←</button>
+  <button class="nb" id="next" aria-label="Επόμενη">→</button>
+</div>
+
+<script>
+
+/* ================================================================
+   ΠΑΡΟΥΣΙΑΣΗ: ΑΠΟΙΚΙΟΚΡΑΤΙΑ
+   ================================================================ */
+
+const SLIDES=[
+
+ {t:'Αρχική',type:'hero',
+  kicker:'Σχολική εργασία · Ιστορία',
+  title:'Αποικιοκρατία',
+  sub:'Πώς ισχυρά κράτη κατέκτησαν τον κόσμο — και τι άφησαν πίσω τους.'},
+
+ {t:'Τι είναι η αποικιοκρατία;',type:'text',
+  h:'Τι είναι η αποικιοκρατία;',
+  p:[
+    'Αποικιοκρατία είναι η πολιτική με την οποία ένα ισχυρό κράτος <b>καταλαμβάνει εδάφη άλλων λαών</b>, τα ελέγχει πολιτικά και οικονομικά και τα εκμεταλλεύεται προς όφελός του.',
+    'Η χώρα που κυριαρχεί λέγεται <b>μητρόπολη</b> και η περιοχή που κατακτάται λέγεται <b>αποικία</b>. Οι κάτοικοι της αποικίας συνήθως δεν είχαν λόγο στις αποφάσεις που τους αφορούσαν.',
+    'Τρία βασικά χαρακτηριστικά: <b>έλεγχος της γης</b>, <b>εκμετάλλευση των πόρων</b> και <b>επιβολή νόμων και πολιτισμού</b> από τους κατακτητές.'
+  ],
+  note:'💡 Προσοχή: οι αρχαίες ελληνικές αποικίες (π.χ. η Κύρηνη ή η Μασσαλία) ήταν κάτι διαφορετικό. Ήταν νέες πόλεις-κράτη που ιδρύονταν από Έλληνες και ήταν συνήθως ανεξάρτητες από τη μητρόπολη.'},
+
+ {t:'Πώς ξεκίνησε',type:'timeline',
+  h:'Πώς ξεκίνησε',
+  p:[
+    'Από τον 15ο αιώνα οι Ευρωπαίοι έφτιαξαν πιο γρήγορα πλοία, καλύτερους χάρτες και όπλα με πυρίτιδα. Έτσι ξεκίνησε η λεγόμενη «Εποχή των Ανακαλύψεων» — για τους λαούς που ζούσαν ήδη εκεί, όμως, ήταν εισβολή.'
+  ],
+  tl:[
+    ['1415','Πορτογάλοι καταλαμβάνουν τη Θέουτα','Η πρώτη ευρωπαϊκή κατάκτηση στην Αφρική.'],
+    ['1492','Ο Κολόμβος φτάνει στην Αμερική','Ξεκινά η ισπανική κατάκτηση των Αμερικών.'],
+    ['1498','Ο Βάσκο ντα Γκάμα φτάνει στην Ινδία','Ανοίγει ο θαλάσσιος δρόμος για τα μπαχαρικά.'],
+    ['1521','Πέφτει η αυτοκρατορία των Αζτέκων','Ο Κορτές καταλαμβάνει το Τενοχτιτλάν· οι Ίνκας ακολουθούν το 1533.'],
+    ['1600','Ιδρύεται η Βρετανική Εταιρεία Ανατολικών Ινδιών','Μια εταιρεία που θα καταλήξει να κυβερνά την Ινδία.'],
+    ['1884','Διάσκεψη του Βερολίνου','Οι δυνάμεις μοιράζονται την Αφρική πάνω στο χάρτη.']
+  ]},
+
+ {t:'Οι αποικιακές δυνάμεις',type:'cards',
+  h:'Οι μεγάλες αποικιακές δυνάμεις',
+  cards:[
+    ['🇪🇸','Ισπανία','Κατέκτησε το μεγαλύτερο μέρος της Κεντρικής και Νότιας Αμερικής και τις Φιλιππίνες. Έφερε τόνους χρυσού και ασημιού στην Ευρώπη.'],
+    ['🇵🇹','Πορτογαλία','Πρωτοπόρος των θαλάσσιων δρόμων. Είχε αποικίες σε Βραζιλία, Αγκόλα, Μοζαμβίκη και Ινδία.'],
+    ['🇬🇧','Μεγάλη Βρετανία','Η μεγαλύτερη αυτοκρατορία στην ιστορία. Έλεγχε τόσες περιοχές, που έλεγαν ότι «ο ήλιος δεν δύει ποτέ» στην επικράτειά της.'],
+    ['🇫🇷','Γαλλία','Κυριάρχησε σε μεγάλο μέρος της Βόρειας και Δυτικής Αφρικής, καθώς και στην Ινδοκίνα.'],
+    ['🇳🇱','Ολλανδία','Εμπορική δύναμη με ισχυρή παρουσία στην Ινδονησία και στο εμπόριο μπαχαρικών.'],
+    ['🇧🇪','Βέλγιο, Γερμανία, Ιταλία','Μπήκαν αργότερα στον αγώνα, κυρίως στην Αφρική (π.χ. το Κονγκό των Βέλγων).']
+  ]},
+
+ {t:'Γιατί το έκαναν;',type:'cards',
+  h:'Γιατί το έκαναν;',
+  p:['Οι αποικιοκράτες είχαν πολλούς λόγους. Ο σημαντικότερος ήταν το κέρδος.'],
+  cards:[
+    ['💰','Πλούτος','Χρυσός, ασήμι, μπαχαρικά και φθηνή εργασία έφερναν τεράστια κέρδη στις μητροπόλεις.'],
+    ['🏭','Βιομηχανική Επανάσταση','Τα εργοστάσια χρειάζονταν πρώτες ύλες (βαμβάκι, καουτσούκ) και νέες αγορές για να πουλούν προϊόντα.'],
+    ['🏛️','Δύναμη και γόητρο','Όσες περισσότερες αποικίες είχε ένα κράτος, τόσο πιο ισχυρό θεωρούνταν απέναντι στα άλλα.'],
+    ['✝️','Θρησκεία','Πολλοί ιεραπόστολοι ακολούθησαν τους στρατούς για να διαδώσουν τον χριστιανισμό, συχνά με το ζόρι.'],
+    ['🎭','Η δικαιολογία του «εκπολιτισμού»','Οι κατακτητές έλεγαν ότι «βοηθούν» τους λαούς να πολιτιστούν. Στην πράξη, αυτό δικαιολογούσε την κυριαρχία τους και τον ρατσισμό.']
+  ]},
+
+ {t:'Εκμετάλλευση πόρων',type:'text',
+  h:'Εκμετάλλευση πόρων και εργασίας',
+  p:[
+    'Οι αποικίες υπήρχαν για να <b>τροφοδοτούν τη μητρόπολη</b>. Οι κάτοικοί τους δούλευαν σε ορυχεία και φυτείες, συχνά αναγκαστικά και χωρίς πληρωμή.',
+    'Στο Ποτοσί της Βολιβίας χιλιάδες ιθαγενείς εργάτες δούλευαν στα ορυχεία ασημιού κάτω από φοβερές συνθήκες. Σε φυτείες καλλιεργούνταν <b>ζάχαρη, βαμβάκι, τσάι, καφές και καουτσούκ</b>, προϊόντα που πουλούσαν οι Ευρωπαίοι στην Ευρώπη με τεράστιο κέρδος.',
+    'Το σύστημα ήταν άδικο: οι αποικίες έστελναν φθηνές πρώτες ύλες και αγόραζαν ακριβά τα έτοιμα προϊόντα. Έτσι έμεναν φτωχές, ενώ οι μητροπόλεις πλούτιζαν.'
+  ],
+  note:'📌 Πολλές αποικίες στηρίχθηκαν σε μία μόνο καλλιέργεια (π.χ. ζάχαρη). Όταν έπεφτε η τιμή της, η οικονομία κατέρρεε.'},
+
+ {t:'Το δουλεμπόριο',type:'stats',
+  h:'Το δουλεμπόριο',
+  stats:[
+    [12,'+ εκατ.','Αφρικανοί φορτώθηκαν σε πλοία με προορισμό την Αμερική'],
+    [400,' χρόνια','διήρκεσε το εμπόριο σκλάβων (16ος–19ος αιώνας)'],
+    [1.5,'+ εκατ.','πέθαναν μέσα στα πλοία κατά το ταξίδι']
+  ],
+  p:[
+    'Άνθρωποι απήχθησαν από την Αφρική και πουλήθηκαν ως εμπόρευμα για να δουλέψουν στις φυτείες της Αμερικής. Το «τριγωνικό εμπόριο» συνέδεε Ευρώπη, Αφρική και Αμερική: τα πλοία έφερναν προϊόντα στην Αφρική, φόρτωναν σκλάβους, και γύριζαν στην Ευρώπη με ζάχαρη και βαμβάκι.',
+    'Η δουλεία καταργήθηκε σταδιακά: το εμπόριο σκλάβων στη Βρετανία το 1807, η δουλεία στις βρετανικές αποικίες το 1833, στις ΗΠΑ το 1865 και στη Βραζιλία το 1888.'
+  ]},
+
+ {t:'Βία και καταστολή',type:'cards',
+  h:'Βία και καταστολή',
+  p:['Οι κατακτητές κράτησαν τον έλεγχο με στρατό, φόβο και τιμωρίες. Ορισμένα παραδείγματα:'],
+  cards:[
+    ['🌎','Αμερική','Οι πόλεμοι, η αναγκαστική εργασία και οι αρρώστιες που έφεραν οι Ευρωπαίοι (όπως η ευλογιά) μείωσαν δραματικά τον ιθαγενή πληθυσμό.'],
+    ['🌍','Κονγκό','Ο βασιλιάς του Βελγίου Λεοπόλδος Β΄ το είχε ως προσωπική του ιδιοκτησία. Οι κάτοικοι αναγκάζονταν να μαζεύουν καουτσούκ και τιμωρούνταν σκληρά αν δεν έφταναν την ποσόστωση. Εκατομμύρια πέθαναν.'],
+    ['🏜️','Ναμίμπια','Το 1904–1908 οι Γερμανοί αποικιοκράτες έσφαξαν χιλιάδες από τους λαούς Ερέρο και Νάμα. Η Γερμανία το αναγνώρισε ως γενοκτονία το 2021.'],
+    ['🇮🇳','Ινδία','Το 1919 βρετανικά στρατεύματα πυροβόλησαν άοπλο πλήθος στο Αμριτσάρ. Στη Βεγγάλη το 1943 ένας λιμός σκότωσε εκατομμύρια, με τη βρετανική πολιτική να έχει μερίδιο ευθύνης.'],
+    ['🇩🇿','Αλγερία','Η Γαλλία κυριάρχησε από το 1830 ως το 1962. Ο πόλεμος της ανεξαρτησίας (1954–62) ήταν ιδιαίτερα αιματηρός.']
+  ]},
+
+ {t:'Σύνορα με χάρακα',type:'text',
+  h:'Σύνορα με χάρακα',
+  p:[
+    'Το 1884–85, στη <b>Διάσκεψη του Βερολίνου</b>, ευρωπαϊκές δυνάμεις μοίρασαν την Αφρική μεταξύ τους. Κανένας Αφρικανός δεν κάθισε στο τραπέζι.',
+    'Τα σύνορα τραβήχτηκαν συχνά με χάρακα πάνω στο χάρτη, χωρίς να λαμβάνονται υπόψη οι γλώσσες, οι θρησκείες και οι παραδοσιακές περιοχές των λαών. Έτσι, κάποιοι λαοί χωρίστηκαν και κάποιοι αντίπαλοι ζούσαν στο ίδιο κράτος.',
+    'Οι αποικιοκράτες χρησιμοποιούσαν και το «<b>διαίρει και βασίλευε</b>»: ευνοούσαν μια ομάδα και αντιπαρέθεταν τις υπόλοιπες, ώστε να μην ενωθούν εναντίον τους.'
+  ],
+  note:'📌 Στη Ρουάντα οι Βέλγοι έδωσαν ταυτότητες που χώριζαν τους ανθρώπους σε Χούτου και Τούτσι. Αυτή η διαίρεση συνέβαλε στη γενοκτονία του 1994.'},
+
+ {t:'Πολιτισμός και ταυτότητα',type:'cards',
+  h:'Πολιτισμός και ταυτότητα',
+  p:['Η αποικιοκρατία δεν πήρε μόνο γη και πλούτο — προσπάθησε να αλλάξει και τον τρόπο ζωής των ανθρώπων.'],
+  cards:[
+    ['🗣️','Γλώσσα','Στα σχολεία διδάσκονταν η γλώσσα του κατακτητή και συχνά απαγορευόταν η τοπική γλώσσα.'],
+    ['🏫','Εκπαίδευση','Σε Καναδά και Αυστραλία παιδιά ιθαγενών απομακρύνονταν από τις οικογένειές τους, για να «αφομοιωθούν».'],
+    ['🏺','Λεηλασία τέχνης','Έργα τέχνης και αρχαιότητες μεταφέρθηκαν σε μουσεία της Ευρώπης, όπως οι Μπρούντζοι του Μπενίν το 1897. Το ζήτημα της επιστροφής τους συζητείται ακόμη, όπως και των Γλυπτών του Παρθενώνα.'],
+    ['🕊️','Θρησκεία και έθιμα','Παραδοσιακές τελετές και δοξασίες περιφρονήθηκαν ή απαγορεύτηκαν.']
+  ]},
+
+ {t:'Η αντίσταση',type:'cards',
+  h:'Η αντίσταση των λαών',
+  p:['Οι αποικιοκρατούμενοι δεν δέχθηκαν ποτέ παθητικά την κυριαρχία. Αντιστάθηκαν με όπλα, με λόγο και με ειρηνικές διαμαρτυρίες.'],
+  cards:[
+    ['✊','Αϊτή','Ο Τουσέν Λουβερτίρ και οι σκλάβοι επαναστάτησαν και το 1804 ιδρύθηκε η Αϊτή, το πρώτο κράτος που δημιούργησαν πρώην σκλάβοι.'],
+    ['🐎','Λατινική Αμερική','Ο Σιμόν Μπολίβαρ ηγήθηκε αγώνων που απελευθέρωσαν πολλές χώρες από την Ισπανία (1810–1825).'],
+    ['🧂','Ινδία','Ο Μαχάτμα Γκάντι οργάνωσε ειρηνική αντίσταση, όπως η «Πορεία του Αλατιού» το 1930.'],
+    ['🦁','Κένυα','Το κίνημα Μάου Μάου πολέμησε τη βρετανική κυριαρχία τη δεκαετία του 1950.'],
+    ['🌟','Γκάνα','Ο Κουάμε Νκρούμα οδήγησε τη χώρα στην ανεξαρτησία το 1957 και έγινε σύμβολο για την Αφρική.']
+  ]},
+
+ {t:'Αποαποικιοποίηση',type:'timeline',
+  h:'Το τέλος των αυτοκρατοριών',
+  p:['Μετά τον Β΄ Παγκόσμιο Πόλεμο οι ευρωπαϊκές δυνάμεις είχαν εξαντληθεί και οι λαοί απαιτούσαν ελευθερία. Ακολούθησε το κύμα της <b>αποαποικιοποίησης</b>.'],
+  tl:[
+    ['1947','Ανεξαρτησία Ινδίας και Πακιστάν','Η διχοτόμηση έφερε βία και εκατομμύρια πρόσφυγες.'],
+    ['1957','Ανεξαρτησία της Γκάνα','Η πρώτη χώρα της υποσαχάριας Αφρικής που ελευθερώθηκε.'],
+    ['1960','«Έτος της Αφρικής»','Δεκαεπτά αφρικανικές χώρες γίνονται ανεξάρτητες.'],
+    ['1962','Ανεξαρτησία Αλγερίας','Μετά από οκτώ χρόνια πολέμου με τη Γαλλία.'],
+    ['1975','Αγκόλα και Μοζαμβίκη','Τέλος της πορτογαλικής αποικιοκρατίας στην Αφρική.'],
+    ['1997','Το Χονγκ Κονγκ επιστρέφει στην Κίνα','Συμβολικό τέλος της βρετανικής αυτοκρατορίας.']
+  ]},
+
+ {t:'Τι άφησε πίσω της',type:'cards',
+  h:'Τι άφησε πίσω της',
+  p:['Οι συνέπειες της αποικιοκρατίας υπάρχουν ακόμη και σήμερα.'],
+  cards:[
+    ['📉','Οικονομική εξάρτηση','Πολλές πρώην αποικίες έμειναν φτωχές και εξαρτημένες από την εξαγωγή λίγων προϊόντων.'],
+    ['⚔️','Συγκρούσεις','Αυθαίρετα σύνορα και εθνοτικές διαιρέσεις προκάλεσαν εμφύλιους πολέμους και εντάσεις.'],
+    ['🧠','Ρατσισμός','Οι προκαταλήψεις για τους «κατώτερους λαούς» επιβιώνουν σε στερεότυπα και διακρίσεις.'],
+    ['🌐','Γλώσσες και πολιτισμική ανάμειξη','Αγγλικά, γαλλικά, ισπανικά και πορτογαλικά μιλιούνται σε όλο τον κόσμο — αλλά και νέες μουσικές, κουζίνες και τέχνες γεννήθηκαν από τη συνάντηση λαών.'],
+    ['⚖️','Συγγνώμη και δικαιοσύνη','Ο βασιλιάς του Βελγίου εξέφρασε το 2020 τη λύπη του για το Κονγκό. Η Γερμανία αναγνώρισε τη γενοκτονία στη Ναμίμπια. Συζητούνται και αποζημιώσεις.']
+  ]},
+
+ {t:'Συμπέρασμα',type:'end',
+  h:'Συμπέρασμα',
+  p:[
+    'Η αποικιοκρατία έφερε πλούτο σε λίγες χώρες και πόνο σε πάρα πολλούς λαούς: βία, δουλεία, φτώχεια και χαμένες παραδόσεις. Οι λαοί αγωνίστηκαν και κέρδισαν την ελευθερία τους, αλλά οι πληγές χρειάζονται δεκαετίες για να επουλωθούν.',
+    'Για να μην επαναληφθούν τέτοια λάθη, πρέπει να γνωρίζουμε την ιστορία και να σεβόμαστε κάθε λαό, πολιτισμό και το δικαίωμά του να αποφασίζει για τον εαυτό του.'
+  ],
+  note:'✨ Ευχαριστώ για την προσοχή σας!',
+  src:'Πηγές για περισσότερες πληροφορίες: Encyclopaedia Britannica (Colonialism), UNESCO – General History of Africa, slavevoyages.org (στοιχεία για το δουλεμπόριο).'}
+];
+
+
+/* ================================================================
+   ΦΩΤΟΓΡΑΦΙΕΣ ΑΝΑ ΔΙΑΦΑΝΕΙΑ
+
+   Κάθε θέση αντιστοιχεί στην ίδια θέση του πίνακα SLIDES.
+   Δεν χρησιμοποιούνται πλέον τυχαίες φωτογραφίες.
+   ================================================================ */
+
+const BACKGROUNDS = [
+
+  // 1. Αρχική: ευρωπαϊκά πλοία εξερεύνησης
+  "https://d7hftxdivxxvm.cloudfront.net/?height=1200&quality=85&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2F9HZ_4QcXJN5gA5E1mlMeZQ%2Flarge.jpg&width=2000",
+
+  // 2. Τι είναι η αποικιοκρατία: παγκόσμιος χάρτης αποικιών
+  "https://3.bp.blogspot.com/-p-bluNGMMg0/W_KBV0UNnDI/AAAAAAAAAAM/KGpppyHppAUmYexSZfEn-OG3Tr2cd_DUgCLcBGAs/s1600/imperialismo-color-20131.jpg",
+
+  // 3. Πώς ξεκίνησε: κατάκτηση της Αμερικής
+  "https://img.ltn.com.tw/Upload/talk/page/800/2020/03/23/phpyS0tks.jpg",
+
+  // 4. Μεγάλες αποικιακές δυνάμεις: χάρτης αποικιακών αυτοκρατοριών
+  "https://static.zpe.gov.pl/portal/f/res-minimized/RfnrVpzkFl5Um/1662387525/15Rp2vX5ev8aKvLDrt6YEgbtnl1WU3O0.jpg",
+
+  // 5. Γιατί το έκαναν: βιομηχανία και παραγωγή
+  "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85",
+
+  // 6. Εκμετάλλευση πόρων: εργάτες σε φυτεία καουτσούκ στο Κονγκό
+  "https://blogs.sussex.ac.uk/snapshotsofempire/files/2024/05/image-6.png",
+
+  // 7. Δουλεμπόριο: ιστορικό διάγραμμα του πλοίου Brookes
+  "https://jasna.org/assets/Persuasions-On-Line/Vol41-No2/Huff/Slave-ship.jpg",
+
+  // 8. Βία και καταστολή: επιζώντες της γενοκτονίας των Ερέρο και Νάμα
+  "https://ocdn.eu/pulscms-transforms/1/HiWk9kqTURBXy8zYTAwNDc0MmFjZGNjNDU3NmM0MGM1MTNmM2I2NTBhYy5qcGVnkpUDAMxXzQqHzQXskwXNBLDNAqTeAAGhMAE",
+
+  // 9. Σύνορα με χάρακα: Διάσκεψη του Βερολίνου
+  "https://www.vorwaerts.de/sites/default/files/2024-12/Kongokonferenz.jpeg",
+
+  // 10. Πολιτισμός και ταυτότητα: λεηλατημένα έργα τέχνης του Μπενίν
+  "https://www.liverpoolmuseums.org.uk/sites/default/files/inline-images/117397-British-in-Benin_830x600.jpg",
+
+  // 11. Αντίσταση: Πορεία του Αλατιού του Γκάντι
+  "https://media.assettype.com/outlookindia/2026-03-12/dm0xjcfi/Dandi-March-Salt-satyagraha-1.jpg?ar=40%3A21&auto=format%2Ccompress&enlarge=true&mode=crop&ogImage=true&overlay=false&overlay_position=bottom&overlay_width=100&w=1200",
+
+  // 12. Αποαποικιοποίηση: εορτασμός ανεξαρτησίας στην Ινδία
+  "https://education.cfr.org/sites/default/files/public/independence-movements-cards/images/india.jpg",
+
+  // 13. Συνέπειες της αποικιοκρατίας: ιστορική φυτεία τσαγιού
+  "https://youngmountaintea.com/cdn/shop/articles/AssamTeaGarden__1913__BlogFeature_004c8e32-9e30-4a08-98d6-48dae8d74462.jpg?v=1777511371&width=1600",
+
+  // 14. Συμπέρασμα: ανεξαρτησία και νέα αφρικανικά κράτη
+  "https://www.abrilabril.pt/sites/default/files/styles/superjumbo/public/assets/img/28043.jpg?itok=nacTNjX6"
+
+];
+
+
+/* ---------- Δημιουργία διαφανειών ---------- */
+
+const deck = document.getElementById('deck');
+const list = document.getElementById('menuList');
+const pad = n => String(n).padStart(2, '0');
+
+let cur = 0;
+
+function build(s, i) {
+  let delay = 0;
+
+  const rise = (className = '') =>
+    `class="rise ${className}" style="--d:${(0.15 + delay++ * 0.09).toFixed(2)}s"`;
+
+  const paragraphs = (s.p || [])
+    .map(p => `<p ${rise()}>${p}</p>`)
+    .join('');
+
+  let content = '';
+
+  if (s.type === 'hero') {
+    content = `
+      <div class="hero">
+        <div ${rise('kicker')}>${s.kicker}</div>
+        <div ${rise('line')}></div>
+        <h1 ${rise()}>${s.title}</h1>
+        <p ${rise('sub')}>${s.sub}</p>
+        <button ${rise('go')} data-go="1">
+          Ξεκίνα την ξενάγηση <span>→</span>
+        </button>
+      </div>`;
+  } else {
+    let body = '';
+
+    if (s.type === 'cards') {
+      body += paragraphs + `<div class="grid">${s.cards.map(card => `
+        <div ${rise('card')}>
+          <div class="ico">${card[0]}</div>
+          <h3>${card[1]}</h3>
+          <p>${card[2]}</p>
+        </div>`).join('')}</div>`;
+    }
+
+    if (s.type === 'stats') {
+      body += `<div class="stats">${s.stats.map(stat => `
+        <div ${rise('stat')}>
+          <b data-to="${stat[0]}" data-suf="${stat[1]}">0</b>
+          <span>${stat[2]}</span>
+        </div>`).join('')}</div>` + paragraphs;
+    }
+
+    if (s.type === 'timeline') {
+      body += paragraphs + `<div class="tls">${s.tl.map(item => `
+        <div ${rise('tl')}>
+          <time>${item[0]}</time>
+          <div><h4>${item[1]}</h4><p>${item[2]}</p></div>
+        </div>`).join('')}</div>`;
+    }
+
+    if (s.type === 'text' || s.type === 'end') {
+      body += paragraphs;
+    }
+
+    if (s.note) {
+      body += `<div ${rise('note')}>${s.note}</div>`;
+    }
+
+    if (s.src) {
+      body += `<p ${rise('src')}>${s.src}</p>`;
+    }
+
+    content = `
+      <div class="panel">
+        <div ${rise('kicker')}>Ενότητα ${pad(i)}</div>
+        <h2 ${rise()}>${s.h}</h2>
+        ${body}
+      </div>`;
+  }
+
+  // Αντιστοίχιση της σωστής φωτογραφίας στη σωστή διαφάνεια
+  const image = s.photo || BACKGROUNDS[i];
+
+  return `
+    <section class="slide" data-i="${i}">
+      <div class="photo" style="background-image:url('${image}')"></div>
+      <div class="shade"></div>
+      ${content}
+    </section>`;
+}
+
+
+/* ---------- Εμφάνιση διαφανειών και μενού ---------- */
+
+deck.innerHTML = SLIDES.map(build).join('');
+
+list.innerHTML = SLIDES.map((slide, i) => `
+  <button class="mi" data-i="${i}">
+    <span class="n">${pad(i + 1)}</span>
+    <span>${slide.t}</span>
+  </button>`).join('');
+
+const slides = [...deck.children];
+const menuItems = [...list.children];
+
+const burger = document.getElementById('burger');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+
+
+/* ---------- Άνοιγμα και κλείσιμο μενού ---------- */
+
+function menu(open) {
+  drawer.classList.toggle('open', open);
+  overlay.classList.toggle('show', open);
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+}
+
+burger.onclick = () => menu(!drawer.classList.contains('open'));
+overlay.onclick = () => menu(false);
+
+
+/* ---------- Κινούμενοι αριθμοί ---------- */
+
+function countUp(element) {
+  const target = parseFloat(element.dataset.to);
+  const suffix = element.dataset.suf || '';
+  const decimals = String(target).includes('.') ? 1 : 0;
+  const start = performance.now();
+  const duration = 1600;
+
+  function animate(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    element.textContent =
+      (target * eased).toFixed(decimals).replace('.', ',') +
+      (progress >= 1 ? suffix : '');
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+
+/* ---------- Αλλαγή διαφάνειας ---------- */
+
+function go(number) {
+  cur = Math.max(0, Math.min(SLIDES.length - 1, number));
+
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === cur);
+  });
+
+  menuItems.forEach((item, i) => {
+    item.classList.toggle('on', i === cur);
+  });
+
+  document.getElementById('count').textContent =
+    `${pad(cur + 1)} / ${pad(SLIDES.length)}`;
+
+  document.getElementById('bar').style.width =
+    ((cur + 1) / SLIDES.length * 100) + '%';
+
+  document.getElementById('prev').disabled = cur === 0;
+  document.getElementById('next').disabled = cur === SLIDES.length - 1;
+
+  slides[cur].querySelectorAll('[data-to]').forEach(countUp);
+
+  const panel = slides[cur].querySelector('.panel');
+
+  if (panel) {
+    panel.scrollTop = 0;
+  }
+
+  try {
+    history.replaceState(null, '', '#' + (cur + 1));
+  } catch (error) {}
+
+  document.getElementById('hint').style.opacity = cur === 0 ? 0.7 : 0;
+}
+
+
+/* ---------- Κουμπιά μενού ---------- */
+
+menuItems.forEach(item => {
+  item.onclick = () => {
+    go(Number(item.dataset.i));
+    menu(false);
+  };
+});
+
+
+/* ---------- Κουμπιά προηγούμενης και επόμενης ---------- */
+
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+
+deck.addEventListener('click', event => {
+  if (event.target.closest('[data-go]')) {
+    go(1);
+  }
+});
+
+
+/* ---------- Πληκτρολόγιο ---------- */
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    menu(false);
+  }
+  else if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
+    event.preventDefault();
+    go(cur + 1);
+  }
+  else if (['ArrowLeft', 'PageUp'].includes(event.key)) {
+    go(cur - 1);
+  }
+  else if (event.key === 'Home') {
+    go(0);
+  }
+  else if (event.key === 'End') {
+    go(SLIDES.length - 1);
+  }
+  else if (event.key === 'm' || event.key === 'M') {
+    burger.click();
+  }
+});
+
+
+/* ---------- Αλλαγή διαφάνειας με σύρσιμο σε κινητό ---------- */
+
+let touchX = 0;
+let touchY = 0;
+
+document.addEventListener('touchstart', event => {
+  touchX = event.touches[0].clientX;
+  touchY = event.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', event => {
+  const dx = event.changedTouches[0].clientX - touchX;
+  const dy = event.changedTouches[0].clientY - touchY;
+
+  if (Math.abs(dx) > 70 && Math.abs(dy) < 60) {
+    go(cur + (dx < 0 ? 1 : -1));
+  }
+}, { passive: true });
+
+
+/* ---------- Πλήρης οθόνη ---------- */
+
+document.getElementById('fs').onclick = () => {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else {
+    document.documentElement.requestFullscreen?.();
+  }
+};
+
+
+/* ---------- Εκκίνηση παρουσίασης ---------- */
+
+go((parseInt(location.hash.slice(1)) || 1) - 1);
+
+</script>
+</body>
+</html>
